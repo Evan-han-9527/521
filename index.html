@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>521 表白日 ❤️</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 40%, #fbc2eb 70%, #ffdde1 100%);
+    font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    overflow: hidden;
+  }
+
+  /* 飘落花瓣 */
+  .petal {
+    position: fixed;
+    top: -60px;
+    font-size: 24px;
+    animation: fall linear infinite;
+    opacity: 0.7;
+    pointer-events: none;
+  }
+
+  @keyframes fall {
+    0%   { transform: translateY(0) rotate(0deg) scale(1); opacity: 0.9; }
+    50%  { opacity: 0.6; }
+    100% { transform: translateY(105vh) rotate(720deg) scale(0.3); opacity: 0; }
+  }
+
+  /* 主卡片 */
+  .card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-radius: 28px;
+    padding: 50px 40px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(255, 105, 135, 0.25),
+                0 0 0 1px rgba(255, 255, 255, 0.6);
+    max-width: 440px;
+    width: 90%;
+    position: relative;
+    z-index: 10;
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%      { transform: translateY(-10px); }
+  }
+
+  .heart-icon {
+    font-size: 64px;
+    animation: pulse 1.2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50%      { transform: scale(1.15); }
+  }
+
+  h1 {
+    font-size: 36px;
+    color: #d6336c;
+    margin: 16px 0 8px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .subtitle {
+    font-size: 16px;
+    color: #e64980;
+    margin-bottom: 10px;
+    letter-spacing: 1px;
+  }
+
+  .divider {
+    width: 60px;
+    height: 3px;
+    background: linear-gradient(90deg, #ff6b9d, #ffa4c4);
+    margin: 20px auto;
+    border-radius: 2px;
+  }
+
+  .message {
+    font-size: 15px;
+    color: #555;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+
+  /* 按钮 */
+  .gift-btn {
+    display: inline-block;
+    padding: 16px 48px;
+    font-size: 18px;
+    font-weight: 600;
+    color: #fff;
+    background: linear-gradient(135deg, #ff6b9d, #e64980);
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    text-decoration: none;
+    letter-spacing: 2px;
+    box-shadow: 0 8px 25px rgba(230, 73, 128, 0.4);
+    transition: all 0.35s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gift-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 35px rgba(230, 73, 128, 0.5);
+    background: linear-gradient(135deg, #ff85b3, #f06595);
+  }
+
+  .gift-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 4px 15px rgba(230, 73, 128, 0.35);
+  }
+
+  .gift-btn::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -60%;
+    width: 40%;
+    height: 200%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: rotate(25deg);
+    transition: left 0.6s;
+  }
+
+  .gift-btn:hover::after {
+    left: 120%;
+  }
+
+  .emoji-row {
+    font-size: 20px;
+    letter-spacing: 8px;
+    margin-bottom: 24px;
+  }
+
+  .footer-hint {
+    font-size: 12px;
+    color: #c44;
+    margin-top: 20px;
+    opacity: 0.7;
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="emoji-row">💐 🌹 💕 🌸 💗</div>
+  <div class="heart-icon">💝</div>
+  <h1>5 2 1</h1>
+  <p class="subtitle">—— 这一天，只想说爱你 ——</p>
+  <div class="divider"></div>
+  <p class="message">
+    世界很大，幸好遇见了你。<br>
+    521，我把心意藏在这里 💌
+  </p>
+  <a href="http://app-7rz7dx4o84ch.appmiaoda.com/" target="_blank" class="gift-btn">
+    🎁 查看送你的礼物
+  </a>
+  <p class="footer-hint">一定要点开看看哦～</p>
+</div>
+
+<script>
+const petals = ['🌸', '💗', '💖', '🌷', '💕', '🩷', '🌺', '💓', '✨'];
+
+function createPetal() {
+  const petal = document.createElement('span');
+  petal.className = 'petal';
+  petal.textContent = petals[Math.floor(Math.random() * petals.length)];
+  petal.style.left = Math.random() * 100 + '%';
+  petal.style.fontSize = (18 + Math.random() * 22) + 'px';
+  petal.style.animationDuration = (6 + Math.random() * 10) + 's';
+  petal.style.animationDelay = Math.random() * 5 + 's';
+  document.body.appendChild(petal);
+  petal.addEventListener('animationend', () => petal.remove());
+}
+
+for (let i = 0; i < 20; i++) {
+  setTimeout(createPetal, i * 300);
+}
+
+setInterval(createPetal, 1200);
+</script>
+
+</body>
+</html>
